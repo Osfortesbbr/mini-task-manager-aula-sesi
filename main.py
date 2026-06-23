@@ -32,25 +32,25 @@ tarefas = []
 # =====================================================================
 
 def adicionar_tarefa(titulo, prioridade="media"):
-    """
-    Cria uma nova tarefa e adiciona à lista `tarefas`.
+    tarefa = {'titulo' : titulo, 'concluida' : False, 'prioridade' : prioridade}
+    tarefas.append(tarefa)
+    print(f"Tarefa {titulo} adicionada")
 
-    A tarefa deve ser um dicionário com as chaves:
-        - "titulo": o texto recebido no parâmetro `titulo`
-        - "concluida": deve começar como False
-        - "prioridade": o texto recebido no parâmetro `prioridade`
-
-    Depois de adicionar, exiba uma mensagem confirmando que a tarefa
-    foi criada (pode usar print).
-    """
-    # TODO (Aula 1): crie o dicionário da tarefa
-    # TODO (Aula 1): adicione o dicionário à lista `tarefas`
-    # TODO (Aula 1): exiba uma mensagem de confirmação
     # TODO (Aula 3): depois de implementar salvar_tarefas(), chame-a aqui
     pass
 
 
 def listar_tarefas():
+    if len(tarefas) == 0:
+        return "Não há tarefas adicionadas"
+        
+    else:
+        for index, itens in enumerate(tarefas, start=1):
+            if itens['concluida'] == True:
+                status = "[X]"
+            else:
+                status = "[ ]"
+            print(f"{index}. {status} {itens['titulo']} (prioridade:{itens['prioridades']})")
     """
     Exibe todas as tarefas cadastradas na lista `tarefas`.
 
@@ -212,6 +212,7 @@ def exibir_menu():
     print("=== GERENCIADOR DE TAREFAS ===")
     print("1. Adicionar tarefa")
     print("2. Listar tarefas")
+    print("7. Sair")
     # TODO (Aula 1): adicione a opção "Sair" (vai virar a opção 7 ao final)
     # TODO (Aula 2): adicione as opções 3 (Concluir), 4 (Remover), 5 (Editar)
     # TODO (Aula 3): adicione a opção 6 (Listar pendentes) e renumere "Sair" para 7
@@ -254,6 +255,8 @@ def main():
             listar_tarefas()
 
         # TODO (Aula 1): implemente a opção de Sair (com break)
+        elif opcao == "7":
+            break
         # TODO (Aula 2): implemente as opções de concluir, remover e editar
         #                (cada uma com try/except para ValueError)
         # TODO (Aula 3): implemente a opção de listar pendentes e
