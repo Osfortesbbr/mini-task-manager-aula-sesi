@@ -51,20 +51,7 @@ def listar_tarefas():
             else:
                 status = "[ ]"
             print(f"{index}. {status} {itens['titulo']} (prioridade:{itens['prioridades']})")
-    """
-    Exibe todas as tarefas cadastradas na lista `tarefas`.
 
-    Regras:
-        - Se a lista estiver vazia, exiba uma mensagem avisando que
-          não há tarefas cadastradas e pare a função (return).
-        - Caso contrário, para cada tarefa, exiba o número dela na lista
-          (começando em 1), se está concluída ou não, o título e a
-          prioridade. Dica: use enumerate(tarefas, start=1).
-
-    Sugestão de formato de saída para cada linha:
-        1. [ ] Estudar Python (prioridade: alta)
-        2. [X] Lavar a louça (prioridade: baixa)
-    """
     # TODO (Aula 1): trate o caso de lista vazia
     # TODO (Aula 1): percorra a lista de tarefas e exiba cada uma formatada
     pass
@@ -75,19 +62,15 @@ def listar_tarefas():
 # =====================================================================
 
 def concluir_tarefa(indice):
-    """
-    Marca como concluída a tarefa na posição `indice` (começando em 1).
-
-    Regras:
-        - Se `indice` for menor que 1 ou maior que o tamanho da lista,
-          exiba uma mensagem de erro ("Numero de tarefa invalido.") e
-          pare a função (return).
-        - Caso contrário, altere a chave "concluida" da tarefa para True
-          e exiba uma mensagem confirmando a conclusão.
-
-    Lembre-se: o índice exibido para o usuário começa em 1, mas listas em
-    Python começam em 0. Você vai precisar ajustar isso (indice - 1).
-    """
+    if indice < 1 or indice > len(tarefas):
+        print("Número da tarefa invalida")
+        return
+    
+    else:
+        for index, itens in enumerate(tarefas, start=1): 
+            if indice == index:
+                itens['concluida'] = True
+                print(f"Tarefa {index} concluida!")
     # TODO (Aula 2): valide o índice recebido
     # TODO (Aula 2): marque a tarefa como concluída
     # TODO (Aula 2): exiba uma mensagem de confirmação
@@ -96,6 +79,14 @@ def concluir_tarefa(indice):
 
 
 def remover_tarefa(indice):
+    if indice < 1 or indice > len(tarefas):
+        print("Número da tarefa invalida")
+        return
+    
+    else:
+        for index, itens in enumerate(tarefas, start=1): 
+            if indice == index:
+                tarefas.pop(index-1)
     """
     Remove da lista a tarefa na posição `indice` (começando em 1).
 
